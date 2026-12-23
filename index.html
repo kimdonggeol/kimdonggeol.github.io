@@ -277,6 +277,8 @@
     *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
+  .print-only { display: none; }
+
   /* ── 인쇄 ─────────────────────────────────────────────── */
   @page { size: A4; margin: 14mm 14mm 16mm; }
 
@@ -310,6 +312,7 @@
     .shot .dark { display: none !important; }
     .lnk::after { content: " — " attr(data-print); font-weight: 400; color: var(--muted); }
     a { color: var(--ink); }
+    .print-only { display: revert; }
   }
 </style>
 
@@ -484,7 +487,7 @@
                 <ul class="detail">
                   <li>기술 스택 확장 및 <b>도메인 중심 아키텍처 전환</b> — 964개 파일 규모의 구조 전환 주도</li>
                   <li>로컬 개발 환경 표준화 및 <b>Flyway 도입</b>으로 스키마 관리 체계 확립</li>
-                  <li><b>EKS가 익숙하지 않은 팀원을 위한 배포 자동화</b> — 명령 한 줄로 태그 생성·푸시·매니페스트 이미지 갱신·클러스터 적용까지 처리하고, 이전 버전 지정으로 롤백, 실행 전 계획 확인과 필수 도구 점검 안내 포함</li>
+                  <li><b>EKS가 익숙하지 않은 팀원을 위한 배포 자동화</b> — 스크립트로 버전 태그를 만들면 GitHub Actions가 이미지 빌드·ECR 업로드까지 처리. 빌드와 배포를 분리해, 원하는 시점에 명령 한 줄로 매니페스트 이미지 갱신·클러스터 적용. 이전 버전 지정으로 롤백, 실행 전 계획 확인과 필수 도구 점검 안내 포함</li>
                   <li>릴리스 태깅 및 stg/prod 배포 관리 (v1.3.x → v2.0.x)</li>
                   <li><b>개발 가이드 문서 작성</b> — 컨트롤러 권한 분리, 요청 객체화, 서비스 계층 분리, URL·네이밍 규칙 등 팀 컨벤션 정립</li>
                   <li><b>컨벤션을 코드 전체에 적용</b> — 컨트롤러 59개 분리, 서비스 78개 계층 분리, 쿼리 파라미터 객체화 32곳, DB 마이그레이션 69개 작성</li>
